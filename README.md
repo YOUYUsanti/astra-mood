@@ -3,11 +3,13 @@
 「测试全绿。」<br>
 「我看见了。龙也绿着呢。」
 
-[看 28 秒短片《测试全绿》](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-mood-demo.html) · [下载插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/ct-astra-mood-1.1.0.zip)
+[看 41 秒功能篇《测试全绿》](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-mood-demo.html) · [下载插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/ct-astra-mood-1.1.0.zip)
 
 ![防御龙抱盾出场，示例回复下方依次显示偷看、思考和彻底破防](docs/mood.png)
 
 Astra Mood 是一个给 Codex Tweaks 用的社区前端插件。它让聊天里的 🐉 变成一只抱着盾牌的白龙，还会在每条助手回复下方收集最多三种心情。连续笑三次，她会直接笑倒。
+
+**换图这一步额外消耗 0 token。** 插件在本机用字体替换 13 个 Emoji 的显示，再按同一条助手回复里的表情生成心情条。原消息里的文字和 Emoji 照常计入 token，插件不会为了换图再请求一次模型。
 
 ## 先逗一下龙
 
@@ -62,6 +64,7 @@ npm run build
 | [assets/stickers](assets/stickers) | 替换心情条的透明 PNG |
 | [tools/font](tools/font) | 从 13 张小图和单色轮廓重建字体 |
 | [tools/short](tools/short) | 修改片尾、台词和节奏，重新渲染短片 |
+| [功能篇剪辑工程](tools/short/feature.md) | 41 秒功能篇的分镜、中文字幕和旁白混音脚本 |
 
 ## 授权与制作
 
