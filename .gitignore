@@ -1,0 +1,10 @@
+/dist/
+/node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+/tools/short/check.png
+/tools/short/final.mp4
+/tools/short/score.wav
+/tools/short/local.ttf

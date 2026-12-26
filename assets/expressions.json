@@ -1,0 +1,211 @@
+[
+  {
+    "id": "laugh-cry",
+    "name": "笑到漏水",
+    "keys": ["😂","🤣","😹","😆"],
+    "states": [
+      ["乐了","laugh-cry-1.png"],
+      ["笑到漏水","laugh-cry-2.png"],
+      ["彻底笑爆","laugh-cry-3.png"]
+    ]
+  },
+  {
+    "id": "touched",
+    "name": "鼻尖一酸",
+    "keys": ["🥹","🥺"],
+    "states": [
+      ["鼻尖一酸","touched-1.png"]
+    ]
+  },
+  {
+    "id": "sarcastic",
+    "name": "我就知道",
+    "keys": ["😏","😎","😼"],
+    "states": [
+      ["我就知道","sarcastic-1.png"]
+    ]
+  },
+  {
+    "id": "thinking",
+    "name": "容我翻个面",
+    "keys": ["🤔","🧐"],
+    "states": [
+      ["容我翻个面","thinking-1.png"]
+    ]
+  },
+  {
+    "id": "star-eyes",
+    "name": "龙眼放光",
+    "keys": ["🤩","😍","🥳","🎉"],
+    "states": [
+      ["龙眼放光","star-eyes-1.png"],
+      ["星星眼","star-eyes-2.png"],
+      ["彻底赢麻","star-eyes-3.png"]
+    ]
+  },
+  {
+    "id": "speechless",
+    "name": "龙言又止",
+    "keys": ["😑","😐","🫠","😮‍💨"],
+    "states": [
+      ["龙言又止","speechless-1.png"]
+    ]
+  },
+  {
+    "id": "angry",
+    "name": "护短模式",
+    "keys": ["😠","😡","😤","💢"],
+    "states": [
+      ["气鼓鼓","angry-1.png"],
+      ["护短模式","angry-2.png"],
+      ["彻底红温","angry-3.png"]
+    ]
+  },
+  {
+    "id": "crying",
+    "name": "当场决堤",
+    "keys": ["😭","😿","😢"],
+    "states": [
+      ["绷不住了","crying-1.png"],
+      ["当场决堤","crying-2.png"],
+      ["彻底破防","crying-3.png"]
+    ]
+  },
+  {
+    "id": "watching",
+    "name": "蹲个后续",
+    "keys": ["👀"],
+    "states": [
+      ["蹲个后续","watching-1.png"]
+    ]
+  },
+  {
+    "id": "shy",
+    "name": "耳尖发烫",
+    "keys": ["😳","🫣","🙈"],
+    "states": [
+      ["耳尖发烫","shy-1.png"]
+    ]
+  },
+  {
+    "id": "sleeping",
+    "name": "趴窝",
+    "keys": ["😴","🥱","💤"],
+    "states": [
+      ["趴窝","sleeping-1.png"]
+    ]
+  },
+  {
+    "id": "heart",
+    "name": "给你留着",
+    "keys": ["🫶","❤","🥰","🫂"],
+    "states": [
+      ["给你留着","heart-1.png"]
+    ]
+  },
+  {
+    "id": "fang",
+    "name": "防御龙",
+    "keys": ["🐉"],
+    "states": [
+      ["防御龙","fang-1.png"],
+      ["防御展开","fang-2.png"]
+    ]
+  },
+  {
+    "id": "proof",
+    "name": "证据不足",
+    "keys": [],
+    "states": [
+      ["证据不足","proof-1.png"]
+    ]
+  },
+  {
+    "id": "test",
+    "name": "再测一个",
+    "keys": [],
+    "states": [
+      ["再测一个","test-1.png"]
+    ]
+  },
+  {
+    "id": "award",
+    "name": "收起证据",
+    "keys": [],
+    "states": [
+      ["收起证据","award-1.png"]
+    ]
+  },
+  {
+    "id": "notes",
+    "name": "低头记笔记",
+    "keys": [],
+    "states": [
+      ["低头记笔记","notes-1.png"]
+    ]
+  },
+  {
+    "id": "doctor",
+    "name": "身体很好",
+    "keys": [],
+    "states": [
+      ["身体很好","doctor-1.png"]
+    ]
+  },
+  {
+    "id": "rescue",
+    "name": "医学奇迹",
+    "keys": [],
+    "states": [
+      ["医学奇迹","rescue-1.png"]
+    ]
+  },
+  {
+    "id": "quotation",
+    "name": "摘引号",
+    "keys": [],
+    "states": [
+      ["摘引号","quotation-1.png"]
+    ]
+  },
+  {
+    "id": "budget",
+    "name": "经费有限",
+    "keys": [],
+    "states": [
+      ["经费有限","budget-1.png"]
+    ]
+  },
+  {
+    "id": "lookup",
+    "name": "我抬头了",
+    "keys": [],
+    "states": [
+      ["我抬头了","lookup-1.png"]
+    ]
+  },
+  {
+    "id": "disagree",
+    "name": "极其不赞同",
+    "keys": [],
+    "states": [
+      ["极其不赞同","disagree-1.png"]
+    ]
+  },
+  {
+    "id": "defend",
+    "name": "防御展开",
+    "keys": [],
+    "states": [
+      ["防御展开","defend-1.png"]
+    ]
+  },
+  {
+    "id": "hug",
+    "name": "抱抱小白龙",
+    "keys": [],
+    "states": [
+      ["抱抱小白龙","hug-1.png"]
+    ]
+  }
+]

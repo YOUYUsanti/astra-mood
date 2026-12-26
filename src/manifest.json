@@ -1,0 +1,19 @@
+{
+  "name": "ct-astra-mood",
+  "version": "1.1.0",
+  "description": "白龙心情条 · 正文防御龙，每条最终回复单独汇总，悬停放大，点击固定",
+  "type": "module",
+  "private": true,
+  "keywords": [
+    "codex-tweaks-package"
+  ],
+  "dependencies": {},
+  "codexTweaks": {
+    "apiVersion": 3,
+    "entrypoints": {
+      "renderer": "index.js"
+    },
+    "priority": 5,
+    "packageDependencies": {}
+  }
+}
