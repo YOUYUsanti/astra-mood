@@ -3,7 +3,7 @@
 「测试全绿。」<br>
 「我看见了。龙也绿着呢。」
 
-[看 41 秒功能篇《测试全绿》](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-mood-demo.html) · [下载插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/ct-astra-mood-1.1.0.zip)
+[在 B 站看《测试全绿》](https://www.bilibili.com/video/BV1GgS5ziE4K/) · [下载 41 秒功能篇](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-mood-demo.html) · [下载插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/ct-astra-mood-1.1.0.zip)
 
 ![防御龙抱盾出场，示例回复下方依次显示偷看、思考和彻底破防](docs/mood.png)
 
