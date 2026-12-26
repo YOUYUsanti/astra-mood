@@ -66,6 +66,68 @@ test('a standalone row is distinct from inline text', () => {
   assert.equal(moodKey('🐉 😂 🤔 😳'), 'fang:1|laugh-cry:1|thinking:1')
 })
 
+test('single, double and triple beats still climb one step at a time', () => {
+  for (const [id, keys] of [
+    ['laugh-cry',['🤣','😂','😹']], ['star-eyes',['🥳','🤩','😍']],
+    ['angry',['😡','😤','💢']], ['crying',['😭','😢','😿']]
+  ]) {
+    for (let n = 1; n <= 3; n++) {
+      assert.equal(moodKey('说 ' + keys.slice(0,n).join('')), id + ':' + n)
+      assert.equal(moodKey('说 ' + keys[0].repeat(n)), id + ':' + n)
+    }
+  }
+  assert.equal(moodKey('小龙 🐉🐉🐉'), 'fang:2')
+})
+
+test('apology and tears combine in either order, without a separate apology slot', () => {
+  for (const a of ['🙏','🙇','🙇‍♀️','🙇‍♂️']) {
+    assert.equal(moodKey(a + a), '')
+    for (const c of ['😭','😢','😿']) {
+      assert.equal(moodKey('认了 ' + a + c), 'crying:3')
+      assert.equal(moodKey('哭 ' + c + ' 后 ' + a), 'crying:3')
+    }
+  }
+  assert.equal(moodKey('🙏😭'), 'crying:3!')
+  assert.equal(moodKey('先 🙏\n再 [绷不住了]'), 'crying:3')
+  assert.equal(moodKey('先 🙏 后 👀 再 😢'), 'watching:1|crying:3')
+  assert.equal(moodKey('拜托 🙏🏽😭'), 'crying:1')
+  assert.equal(moodKey('拜托 🙏🥹'), 'touched:1')
+  assert.equal(moodKey('下一条 😭'), 'crying:1')
+})
+
+test('excitement plus celebration is a peak, identical celebrations still need three', () => {
+  for (const a of ['🤩','😍','🥳']) for (const b of ['🎉','🎊','👏']) {
+    assert.equal(moodKey('成功 '+a+b), 'star-eyes:3')
+    assert.equal(moodKey('先 '+b+'\n再 '+a), 'star-eyes:3')
+  }
+  assert.equal(moodKey('庆功 🎉🎉'), 'star-eyes:2')
+  assert.equal(moodKey('庆功 🎉👏'), 'star-eyes:2')
+  assert.equal(moodKey('庆功 🎉🎉🎉'), 'star-eyes:3')
+  assert.equal(moodKey('哇 [龙眼放光] 🎉'), 'star-eyes:3')
+  assert.equal(moodKey('下一条 🤩'), 'star-eyes:1')
+})
+
+test('later candidates can grow off the bar and only peaks displace a resident', () => {
+  const lead = '先看 👀 想 🤔 嗯 😏 '
+  for (const s of ['😭','😭😭','🎉','🐉🐉','😭🤩😠']) {
+    assert.equal(moodKey(lead+s), 'watching:1|thinking:1|sarcastic:1')
+  }
+  for (const s of ['😭😭😭','🙏😭','[彻底破防]','哭 😭 再哭 😢 最后 🙏']) {
+    assert.equal(moodKey(lead+s), 'watching:1|thinking:1|crying:3')
+  }
+  assert.equal(moodKey(lead+'🤩🎉'), 'watching:1|thinking:1|star-eyes:3')
+  assert.equal(moodKey(lead+'😠😡💢'), 'watching:1|thinking:1|angry:3')
+  assert.equal(moodKey(lead+'😂🤣😹'), 'watching:1|thinking:1|laugh-cry:3')
+})
+
+test('ties favor earlier first appearances, even when several peaks arrive late', () => {
+  assert.equal(moodKey('看 😂😂 👀 😠😠 🙏😭'), 'laugh-cry:2|angry:2|crying:3')
+  assert.equal(moodKey('看 👀 🤔 😏 😭 🤩🎉 🙏'), 'watching:1|crying:3|star-eyes:3')
+  assert.equal(moodKey('看 😂😂😂 🤩🎉 😡😡😡 🙏😭'), 'laugh-cry:3|star-eyes:3|angry:3')
+  assert.equal(moodKey('看 👀 🤔 😏 😭😭😭 😂😂😂 🤩🎉 😡😡😡'), 'crying:3|laugh-cry:3|star-eyes:3')
+  assert.equal(moodKey('看 👀 🤔 😏\n🙏😭'), 'watching:1|thinking:1|crying:3!')
+})
+
 // Minimal fixtures for the text walker. Each element advertises only the
 // tags and attributes used here. These tests do not launch a desktop client.
 function element(selector, ...children) {
@@ -88,6 +150,11 @@ test('the walker excludes code, quotations, links, user text and controls', () =
 
 test('a message without a reaction needs no DOM decoration', () => {
   assert.equal(mountMood(null, '只是文字'), false)
+})
+
+test('ignored text cannot complete a pair', () => {
+  const sample = element('p', '说 😭 🤩', element('code','🙏'), element('blockquote','🎉'))
+  assert.equal(moodKey(bodyText(sample)), 'crying:1|star-eyes:1')
 })
 
 test('the font and all PNGs in the shipped module match the source assets', () => {
@@ -126,4 +193,12 @@ test('the ZIP contains exactly the three generated files at its root', () => {
   assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50)
   assert.equal(zip.readUInt32LE(zip.length - 6), at)
   assert.deepEqual(entries.sort(), ['index.js','mood.js','package.json'])
+})
+
+test('the standalone demo uses the same engine and 13-glyph font as the package', () => {
+  const page = read('dist/astra-mood-demo.html').toString()
+  const engine = read('dist/ct-astra-mood/mood.js').toString().replace(/^export function /gm, 'function ')
+  assert.ok(page.includes(engine))
+  assert.ok(page.includes(read('assets/AstraDaily-Fang.ttf').toString('base64')))
+  assert.doesNotMatch(page, /__FANG__|__SCRIPT__|<script[^>]+src=/i)
 })

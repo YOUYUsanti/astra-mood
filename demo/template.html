@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>防御龙 · 白龙心情条</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'">
+<style>
+@font-face{font-family:Fang;src:url(data:font/ttf;base64,__FANG__)}
+*{box-sizing:border-box}body{margin:0;color:#2a2038;background:#f7f5fb;font:15px/1.6 "Microsoft YaHei UI",sans-serif}
+main{width:min(700px,calc(100% - 28px));margin:30px auto}
+#card,.box{border:1px solid #e3dced;background:#fff;border-radius:22px;overflow:hidden}
+.intro{display:flex;align-items:center;padding:24px 24px 18px;gap:28px;background:linear-gradient(115deg,#eee9ff,#fcf8ff 70%,#fff4e7)}
+.intro img{width:142px;height:142px}
+h1,h2,p{margin:0}small{font:700 12px "Segoe UI",sans-serif;letter-spacing:.13em;color:#6a50a6}
+h1{font-size:28px;font-weight:750;letter-spacing:.05em;margin-bottom:6px}h2{font-size:17px}p{font-family:Fang,"Microsoft YaHei UI",sans-serif;font-size:18px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.scene{padding:20px 28px 12px}#row{min-height:103px}.box{margin-top:16px;padding:21px 26px}
+textarea{font:16px/1.6 Fang,"Microsoft YaHei UI",sans-serif;width:100%;border:1px solid #dcd5e9;padding:10px 12px;border-radius:10px;background:#faf9fe;color:inherit;resize:vertical;display:block;margin:14px auto 9px}
+.controls,.choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.controls{justify-content:space-between}.choices{margin:10px 0 14px}
+button{font:inherit;border:0;cursor:pointer;color:#5a409b;background:#f1ecfe;padding:7px 12px;border-radius:10px}
+button:hover{box-shadow:0 0 0 1px #9676dc inset}
+.note{color:#746b80;font-size:13px}
+#clear{background:none}
+#pack{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
+#pack button{padding:6px 0;background:#fbfaff;font-size:11px;color:#403158}
+#pack img{width:70%;display:block;margin:auto;max-width:56px}
+@media(max-width:560px){main{margin:14px auto}.intro{gap:14px;padding:14px}.intro img{width:86px;height:86px}h1{font-size:21px}.scene,.box{padding:15px}#pack{grid-template-columns:repeat(4,1fr)}p{font-size:16px}.choices button{font-size:13px;padding:6px 10px}small{font-size:10px}}
+</style><main>
+<div id="card"><div class="intro"><img alt="抱盾的小白龙" id="signature"><div><small>ASTRA MOOD　/　1.2</small><h1>防御龙，出列。</h1><p>学会了猫猫的绝招。笑，还是得笑三次。🐉</p></div></div><div class="scene"><p id="sentence"></p><div id="row"></div></div></div>
+<div class="box"><div class="controls"><h2>试试叠一层心情</h2><button id="clear">清空</button></div>
+<textarea id="line" rows="2" aria-label="本条回复" maxlength="1200"></textarea>
+<div class="choices"><button id="demo">第四种反超</button><button id="sorry">滑跪认错</button><button id="win">庆功组合</button><button id="triple">笑到第三次</button><button id="burn">当场红温</button><button id="alone">单独一只</button></div>
+<div id="pack"></div>
+<div class="note">点头像追加表情。笑、惊喜、生气、哭能连叠三档。试试 🙏 配 😭，或 🤩 配 🎉，一对就能到顶。三格满了，后来达到三级的心情可以替换最弱的一格，同档先到先留。悬停放大，点击固定。全程离线。</div></div></main>
+<script>
+__SCRIPT__
+const $=s=>document.querySelector(s), line=$('#line')
+const demo='先看看 👀　再想想 🤔　我就知道 😏　……这回我认了 🙏😭'
+$('#signature').src=sprites[12].states[0][1]
+function render(val){
+ line.value=val;$('#sentence').textContent=val
+ const host=document.createElement('div')
+ if(!mountMood(host,val))host.textContent='点下面的小头像，看看白龙有什么反应。'
+ $('#row').replaceChildren(host)
+}
+$('#clear').onclick=()=>render('')
+$('#demo').onclick=()=>render(demo)
+$('#sorry').onclick=()=>render('我只改了一行。真的。🙏😭')
+$('#win').onclick=()=>render('这次真的全绿啦！🤩🎉')
+$('#triple').onclick=()=>render('能忍。😂  还能忍。🤣  ……扶我起来。😹')
+$('#burn').onclick=()=>render('我很冷静。😠  非常冷静。😡  桌子自己点着的。💢')
+$('#alone').onclick=()=>render('🐉')
+for(const m of [sprites[12],...sprites.slice(0,12),sprites[14]]){
+ const b=document.createElement('button'),img=new Image()
+ img.src=m.states[0][1]; img.alt='';b.append(img,document.createTextNode(m.name))
+ b.onclick=()=>render(line.value+(m.keys[0]||'['+m.name+']'))
+ $('#pack').append(b)
+}
+line.oninput=()=>render(line.value)
+render(demo)
+</script></html>

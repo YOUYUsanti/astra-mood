@@ -6,7 +6,7 @@ import { zip } from './zip.mjs'
 const root = new URL('../', import.meta.url)
 const bytes = path => readFileSync(new URL(path, root))
 const text = path => bytes(path).toString('utf8').replaceAll('\r\n', '\n')
-// Version 1.1.0 was shipped with CRLF. Preserve its exact bytes on all systems.
+// Keep the published CRLF format stable across build platforms.
 const release = str => Buffer.from(str.replaceAll('\n', '\r\n'))
 
 function replaceOnce(source, token, value) {
@@ -18,6 +18,7 @@ function replaceOnce(source, token, value) {
 const manifest = text('src/manifest.json')
 const { name, version } = JSON.parse(manifest)
 assert.equal(name, 'ct-astra-mood')
+assert.equal(version, JSON.parse(text('package.json')).version)
 assert.match(version, /^\d+\.\d+\.\d+$/)
 const sprites = JSON.parse(text('assets/expressions.json'))
 const ids = new Set()
@@ -61,3 +62,10 @@ for (const [filename, data] of Object.entries(files)) writeFileSync(new URL(file
 const archive = 'dist/' + name + '-' + version + '.zip'
 writeFileSync(new URL(archive, root), zip(files))
 console.log('Built ' + archive)
+
+// The offline page uses the same generated module and font as the plugin.
+const demo = replaceOnce(text('demo/template.html'), '__FANG__', bytes('assets/AstraDaily-Fang.ttf').toString('base64'))
+const script = files['mood.js'].toString('utf8').replace(/^export function /gm, 'function ')
+assert(!/<\/script/i.test(script))
+writeFileSync(new URL('dist/astra-mood-demo.html', root), replaceOnce(demo, '__SCRIPT__', script))
+console.log('Built dist/astra-mood-demo.html')

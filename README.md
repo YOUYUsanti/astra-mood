@@ -3,9 +3,9 @@
 「测试全绿。」<br>
 「我看见了。龙也绿着呢。」
 
-[在 B 站看《测试全绿》](https://www.bilibili.com/video/BV1GgS5ziE4K/) · [下载 41 秒功能篇](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-mood-demo.html) · [下载插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/ct-astra-mood-1.1.0.zip)
+[下载 v1.2.0 插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.2.0/ct-astra-mood-1.2.0.zip) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.2.0/astra-mood-demo.html) · [在 B 站看《测试全绿》](https://www.bilibili.com/video/BV1GgS5ziE4K/) · [下载 41 秒功能篇](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4)
 
-![防御龙抱盾出场，示例回复下方依次显示偷看、思考和彻底破防](docs/mood.png)
+![四种心情抢三个位置，最后的滑跪加哭让白龙彻底破防](docs/mood.png)
 
 Astra Mood 是一个给 Codex Tweaks 用的社区前端插件。它让聊天里的 🐉 变成一只抱着盾牌的白龙，还会在每条助手回复下方收集最多三种心情。连续笑三次，她会直接笑倒。
 
@@ -17,21 +17,32 @@ Astra Mood 是一个给 Codex Tweaks 用的社区前端插件。它让聊天里�
 
 | 输入 | 会出现什么 |
 | --- | --- |
+| 先看看 👀 再想想 🤔 我就知道 😏 这回我认了 🙏😭 | 最后才出现的「彻底破防」挤进前三，保留偷看和思考 |
+| 我只改了一行 🙏😭 | 「彻底破防」 |
+| 这次真的全绿啦 🤩🎉 | 「彻底赢麻」 |
 | 我先看看 👀　有道理 🤔　等等，说我呢 😭😭😭 | 三种心情并排，最后一只彻底破防 |
 | 😂 🤣 😹 | 三个笑脸归在一起，升到「彻底笑爆」 |
 | 🐉 | 单独出场的防御龙，最大 112 像素 |
 | 我就[再测一个] | 白龙专属梗图 |
 | 龙、🐲 | 保持原样 |
 
-悬停看大图，点击固定，点空白处或按 Esc 收起。每条回复重新计数。超过三种时保留最先出现的三种，它们仍然可以继续升级。笑、惊喜、生气、大哭有三档。插件按符号和短标记匹配，不猜测说话人的情绪。
+悬停看大图，点击固定，点空白处或按 Esc 收起。每条回复重新计数。插件按符号和短标记匹配，不猜测说话人的情绪。
+
+## 这条龙跟猫学了两招
+
+v1.2.0 借鉴了 [哈基米心情条](https://github.com/YOUYUsanti/hajimi-mood) 的组合触发和高潮优先，保留白龙自己的三级递进。
+
+- **组合触发**　🙏、🙇、🙇‍♀️、🙇‍♂️ 中的一个碰上 😭、😢、😿 中的一个，直接到「彻底破防」。道歉手势单独出现不占格。🤩、😍、🥳 中的一个碰上 🎉、🎊、👏 中的一个，直接到「彻底赢麻」。只要在同一条回复里就能组合，先后顺序和换行都不影响。
+- **高潮优先**　心情条先收三种。第四种也会继续计数，升到第三档才有资格替换当前最弱的一格。同档先出现的留下，入选后仍按原文顺序排。若前三种都已到顶，后来的就排不上了。
+- **三级递进**　笑、惊喜、生气和哭仍然可以一档一档叠上去。一次 🤣 是「乐了」，两次是「笑到漏水」，三次才「彻底笑爆」。两个 🎉 也只到第二档。单个强烈表情不会自动跳到顶。
 
 ## 装到 Codex
 
 本项目独立于 OpenAI 和 Codex Tweaks。开发环境为 Windows 桌面版 Codex 和 Codex Tweaks 3.5.13，使用 renderer API v3。需要已安装并运行的 Codex Tweaks。
 
-1. 从 [Releases](https://github.com/YOUYUsanti/astra-mood/releases/latest) 下载 `ct-astra-mood-1.1.0.zip`。请选这个插件包，GitHub 自动生成的 Source code 包用于开发。
+1. 从 [Releases](https://github.com/YOUYUsanti/astra-mood/releases/latest) 下载 `ct-astra-mood-1.2.0.zip`。请选这个插件包，GitHub 自动生成的 Source code 包用于开发。
 2. 在 Tweaks 的本地功能包安装入口选择该 ZIP，安装后启用 `ct-astra-mood`。若旧窗口尚未刷新，先保存手头工作，再重载管理器。管理器重启可能影响其他扩展的临时连接。
-3. 请助手回复一行含 🐉 的文字，再回复一行含 😂🤣😹 的文字，观察正文和下方心情条。禁用该插件即可撤掉它加的样式和心情条。
+3. 请助手回复一行含 🐉 的文字，再回复一行含 🙏😭 的文字。正文应出现白龙，第二条的心情条应显示「彻底破防」。禁用该插件即可撤掉它加的样式和心情条。
 
 字体已嵌入插件。只想试正文表情，可以单独安装 [Astra Daily Fang](assets/AstraDaily-Fang.ttf) 并在支持自选字体的应用中优先使用该字体。它只覆盖下列 13 个字符，其他字符需要后备字体。手动安装或选择过字体的用户要单独恢复原字体设置。
 
@@ -54,7 +65,7 @@ npm run verify
 npm run build
 ```
 
-输出为 `dist/ct-astra-mood-1.1.0.zip`。`verify` 比较发布版三个文件的 SHA-256，改过代码或图案后应使用普通构建。
+输出为 `dist/ct-astra-mood-1.2.0.zip` 和 `dist/astra-mood-demo.html`。试玩页与插件共用调度代码和字体。`verify` 比较插件内三个文件的 SHA-256，改过代码或图案后应使用普通构建。
 
 | 文件 | 用途 |
 | --- | --- |

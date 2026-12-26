@@ -11,13 +11,35 @@ for (const item of sprites) {
 // Named jokes always retain their own art, even when a mood has the same pose.
 for(const item of sprites)if(!item.keys.length)byName.set(item.name,{item,level:1})
 const splitter=new Intl.Segmenter('zh',{granularity:'grapheme'})
+const apologies=new Set(['🙏','🙇','🙇‍♀','🙇‍♂'])
+const celebrations=new Set(['🎉','🎊','👏'])
+
+// All classes finish counting before the bar is limited to three. Only a
+// level-three reaction can displace a resident. Keep stable encounter order.
+function chooseMoods(index){
+  const bar=[]
+  for(const mood of index.values()){
+    if(bar.length<3){bar.push(mood);continue}
+    if(mood.n!==3)continue
+    let weakest=0
+    for(let i=1;i<bar.length;i++)if(bar[i].n<=bar[weakest].n)weakest=i
+    if(bar[weakest].n===3)break
+    bar.splice(weakest,1)
+    bar.push(mood)
+  }
+  return bar
+}
 const onlyTokens=/^(?:\s|\p{Extended_Pictographic}|\uFE0F|\u200D|\[[^\]\n]{1,16}\])+$/u
 function reactions(text){
   const index=new Map()
-  const commit=(item,level=1,solo=false)=>{
-    if(!item)return
+  let apology=false, excitement=false, celebration=false
+  const commit=({item,level=1,key},solo)=>{
+    if(apologies.has(key)){apology=true;return}
+    if(item.id==='star-eyes'){
+      if(celebrations.has(key))celebration=true
+      else excitement=true
+    }
     const prior=index.get(item.id)
-    if(!prior && index.size>=3)return
     const n=Math.min(item.states.length,Math.max(level,(prior?.n||0)+1))
     index.set(item.id,{item,n,solo:solo||!!prior?.solo})
   }
@@ -34,15 +56,24 @@ function reactions(text){
         // Skip plain prose before segmentation, keeping skin tones and ZWJ families intact.
         for (const seq of chunk.matchAll(/(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|[\u200d\ufe0e\ufe0f])+/gu)){
           for(const {segment} of splitter.segment(seq[0])){
-            const item=byKey.get(segment.replaceAll('\ufe0f',''))
-            if(item)tokens.push({item,level:1})
+            const key=segment.replaceAll('\ufe0f','')
+            const item=byKey.get(key)
+            if(item||apologies.has(key))tokens.push({item,key})
           }
         }
       }
     }
-    for(const t of tokens)commit(t.item,t.level,one&&tokens.length<=3)
+    for(const t of tokens)commit(t,one&&tokens.length<=3)
   }
-  return [...index.values()]
+  // A supporting gesture has no slot of its own. Never count a single
+  // intense emoji as multiple beats. Pairs work across lines in either order.
+  const peak=id=>{
+    const mood=index.get(id)
+    if(mood)mood.n=Math.min(3,mood.item.states.length)
+  }
+  if(apology)peak('crying')
+  if(excitement && celebration)peak('star-eyes')
+  return chooseMoods(index)
 }
 // This short signature is the only part cached by the host.
 export function moodKey(text){
