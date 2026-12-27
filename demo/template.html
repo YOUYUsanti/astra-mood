@@ -20,8 +20,19 @@ button:hover{box-shadow:0 0 0 1px #9676dc inset}
 #pack button{padding:6px 0;background:#fbfaff;font-size:11px;color:#403158}
 #pack img{width:70%;display:block;margin:auto;max-width:56px}
 @media(max-width:560px){main{margin:14px auto}.intro{gap:14px;padding:14px}.intro img{width:86px;height:86px}h1{font-size:21px}.scene,.box{padding:15px}#pack{grid-template-columns:repeat(4,1fr)}p{font-size:16px}.choices button{font-size:13px;padding:6px 10px}small{font-size:10px}}
+#new{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+#new button{font-size:12px;line-height:1.4;color:#2a2038;padding:7px 2px;background:#faf7ff}
+#new img{display:block;width:95%;margin:auto auto 4px}
+#new button:nth-child(-n+4){grid-column:span 1;background:#fff2cc}
+#new button:nth-child(4n+1){background:#ebe3ff}
+#new button:nth-child(4n+3){background:#def9ef}
+#new button:nth-child(4n+4){background:#fbe7dd}
+#again{background:#5428a8;color:white;font-weight:bold}
+#gallery{margin-bottom:13px}#sequence{margin-top:0}
+@media(max-width:560px){#new{grid-template-columns:repeat(3,minmax(0,1fr))}.intro{min-height:135px}.intro h1{letter-spacing:0}}
 </style><main>
-<div id="card"><div class="intro"><img alt="抱盾的小白龙" id="signature"><div><small>ASTRA MOOD　/　1.2</small><h1>防御龙，出列。</h1><p>学会了猫猫的绝招。笑，还是得笑三次。🐉</p></div></div><div class="scene"><p id="sentence"></p><div id="row"></div></div></div>
+<div id="card"><div class="intro"><img alt="白龙" id="signature"><div><small>ASTRA MOOD　/　1.4</small><h1>大饼落地计划</h1><p id="quip">先画个大饼。</p></div></div><div class="scene"><div class="choices" id="sequence"><button id="again">再画一张</button><button id="paper">从三篇顶刊开始</button></div><p id="sentence"></p><div id="row"></div></div></div>
+<div class="box"><h2 id="gallery">点一张试试 · 新增 18 张</h2><div id="new"></div></div>
 <div class="box"><div class="controls"><h2>试试叠一层心情</h2><button id="clear">清空</button></div>
 <textarea id="line" rows="2" aria-label="本条回复" maxlength="1200"></textarea>
 <div class="choices"><button id="demo">第四种反超</button><button id="sorry">滑跪认错</button><button id="win">庆功组合</button><button id="triple">笑到第三次</button><button id="burn">当场红温</button><button id="alone">单独一只</button></div>
@@ -31,9 +42,33 @@ button:hover{box-shadow:0 0 0 1px #9676dc inset}
 __SCRIPT__
 const $=s=>document.querySelector(s), line=$('#line')
 const demo='先看看 👀　再想想 🤔　我就知道 😏　……这回我认了 🙏😭'
-$('#signature').src=sprites[12].states[0][1]
+const quips=['先画个大饼。','成本还没算，奖金怎么分我想好了。','饼还在上面。老大，踩我肩膀上去。']
+function show(val){
+ const list=reactions(val)
+ const hit=list.find(m=>m.item.id==='talk-pie')||list.at(-1)
+ const [title,url]=hit?hit.item.states[hit.n-1]:sprites[12].states[0]
+ $('#signature').src=url
+ $('#signature').alt=title
+ $('#quip').textContent=hit?.item.id==='talk-pie'?quips[hit.n-1]:hit?.item.id==='talk-paper'?'有了这三篇，离诺奖还远吗？':hit?title:'点一张图，看看她怎么回。'
+ $('#again').textContent=hit?.item.id==='talk-pie'&&hit.n===3?'找梯子，重来':'再画一张'
+}
+$('#again').onclick=()=>{
+ const n=reactions(line.value).find(m=>m.item.id==='talk-pie')?.n||0
+ render('[画饼]'.repeat(n%3+1))
+}
+$('#paper').onclick=()=>render('[三篇顶刊]')
+for(const id of ['talk-paper','talk-pie','shield-guard','shield-hide','shield-peek','shield-pass','shield-green','shield-night','talk-gem','talk-ear','talk-aha','talk-brief','talk-stamp','talk-window','talk-keep','talk-empty']){
+ const item=sprites.find(m=>m.id===id)
+ item.states.forEach(([title,url],i)=>{
+   const code=id==='talk-pie'?'[画饼]'.repeat(i+1):item.keys[0]||'['+item.name+']'
+   const b=document.createElement('button'),img=new Image()
+   img.alt='';img.src=url;b.title=code;b.append(img,document.createTextNode(title))
+   b.onclick=()=>{render(code);$('#card').scrollIntoView({block:'nearest'})}
+   $('#new').append(b)
+ })
+}
 function render(val){
- line.value=val;$('#sentence').textContent=val
+ show(val);line.value=val;$('#sentence').textContent=val
  const host=document.createElement('div')
  if(!mountMood(host,val))host.textContent='点下面的小头像，看看白龙有什么反应。'
  $('#row').replaceChildren(host)
@@ -52,5 +87,5 @@ for(const m of [sprites[12],...sprites.slice(0,12),sprites[14]]){
  $('#pack').append(b)
 }
 line.oninput=()=>render(line.value)
-render(demo)
+render('[画饼]')
 </script></html>

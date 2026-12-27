@@ -1,6 +1,6 @@
 {
   "name": "ct-astra-mood-source",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node --test test/mood.test.mjs",
+    "test": "node scripts/build.mjs && node --test test/mood.test.mjs test/shield.test.mjs test/pie.test.mjs",
     "verify": "node scripts/build.mjs --verify"
   }
 }

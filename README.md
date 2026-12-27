@@ -1,11 +1,13 @@
 # 白龙心情条 · Astra Mood
 
-「测试全绿。」<br>
-「我看见了。龙也绿着呢。」
+「说好的大饼落地呢？」<br>
+「咱俩先落地了。」
 
-[下载 v1.2.0 插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.2.0/ct-astra-mood-1.2.0.zip) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.2.0/astra-mood-demo.html) · [在 B 站看《测试全绿》](https://www.bilibili.com/video/BV1GgS5ziE4K/) · [下载 41 秒功能篇](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4)
+[下载 v1.4.0 插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.4.0/ct-astra-mood-1.4.0.zip) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.4.0/astra-mood-demo.html) · [下载 52 张透明表情](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.4.0/astra-stickers-1.4.0.zip)
 
-![四种心情抢三个位置，最后的滑跪加哭让白龙彻底破防](docs/mood.png)
+上期视频　[在 B 站看《测试全绿》](https://www.bilibili.com/video/BV1GgS5ziE4K/) · [下载 41 秒功能篇](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4)
+
+<img src="docs/pancake.png" alt="从读论文到一起掉坑的白龙四格" width="600">
 
 Astra Mood 是一个给 Codex Tweaks 用的社区前端插件。它让聊天里的 🐉 变成一只抱着盾牌的白龙，还会在每条助手回复下方收集最多三种心情。连续笑三次，她会直接笑倒。
 
@@ -13,7 +15,26 @@ Astra Mood 是一个给 Codex Tweaks 用的社区前端插件。它让聊天里�
 
 ## 先逗一下龙
 
-下载上面的 HTML，用桌面浏览器打开。清空输入框，点三次笑脸，或者试试下表里的句子。页面包含全部素材，可以断网玩。
+下载上面的 HTML，用浏览器打开。页面内置全部图片和字体，可以断网玩。开场已经画了一张饼，点两次「再画一张」，看看最后谁先落地。
+
+v1.4.0 新增 18 张白龙表情，保留原来的 34 张。下面的标记要出现在助手的同一条最终回复里。单说“画饼”不会触发，方括号要用半角。
+
+| 输入 | 白龙的反应 |
+| --- | --- |
+| [三篇顶刊] | 扶一下眼镜，先交代学术背景 |
+| [画饼] 或 [画大饼] | 先画个大饼 |
+| [画饼][画饼] | 诺奖咱俩平分 |
+| [画饼][画饼][画饼] | 咱俩先落地了。只占一格，下条回复重新算 |
+| 🛡️　🛡️🛡️　🛡️👀 | 分别是我来扛、绝对防御、先瞄一眼 |
+| 🛡️✅　🛡️✅👀　🛡️😴 | 分别是测试全绿、龙也绿了、盾在值班 |
+
+盾牌和后面的符号要紧挨着写。优先识别最长一组，🛡️✅👀 出一张，🛡️✅ 👀 出两张。
+
+八张日常可以直接点图，也可以用 [老大，挖到宝了]、[这词儿我没听准]、[抓到感觉了]、[我就说两句]、[验收通过]、[我带着上文来了]、[原件不许动]、[腾出 0 字节]。
+
+## 再试试老招
+
+![四种心情抢三个位置，最后的滑跪加哭让白龙彻底破防](docs/mood.png)
 
 | 输入 | 会出现什么 |
 | --- | --- |
@@ -40,7 +61,9 @@ v1.2.0 借鉴了 [哈基米心情条](https://github.com/YOUYUsanti/hajimi-mood)
 
 本项目独立于 OpenAI 和 Codex Tweaks。开发环境为 Windows 桌面版 Codex 和 Codex Tweaks 3.5.13，使用 renderer API v3。需要已安装并运行的 Codex Tweaks。
 
-1. 从 [Releases](https://github.com/YOUYUsanti/astra-mood/releases/latest) 下载 `ct-astra-mood-1.2.0.zip`。请选这个插件包，GitHub 自动生成的 Source code 包用于开发。
+> 本仓库的插件只包含白龙。若已有同名的本地定制版，安装会替换它。只想看效果可以直接用离线试玩页。
+
+1. 从 [Releases](https://github.com/YOUYUsanti/astra-mood/releases/latest) 下载 `ct-astra-mood-1.4.0.zip`。请选这个插件包，GitHub 自动生成的 Source code 包用于开发。
 2. 在 Tweaks 的本地功能包安装入口选择该 ZIP，安装后启用 `ct-astra-mood`。若旧窗口尚未刷新，先保存手头工作，再重载管理器。管理器重启可能影响其他扩展的临时连接。
 3. 请助手回复一行含 🐉 的文字，再回复一行含 🙏😭 的文字。正文应出现白龙，第二条的心情条应显示「彻底破防」。禁用该插件即可撤掉它加的样式和心情条。
 
@@ -53,7 +76,7 @@ v1.2.0 借鉴了 [哈基米心情条](https://github.com/YOUYUsanti/hajimi-mood)
 - 正文通过字体改变外观，复制出来的纯文字仍保留原字符。其他设备没有同一字体时，看到的可能还是一条绿龙。
 - 心情条只收集带有最终回答标记的助手消息。它跳过用户消息、代码、引用、链接和若干工具区域。普通文字「龙」不会触发替换。
 - 插件使用页面内的 DOM 和字体接口，自身不联网、不写聊天记录、不修改发送内容，无需 Node 后端权限。运行时会读取匹配到的回复正文，在内存中维护当前心情和界面节点。宿主的权限和数据处理由宿主自行管理。
-- 客户端更新可能改变消息标记和字体继承。找不到明确的最终回答节点时，该条回复不会生成心情条。已做离线测试和 Windows 隔离客户端的合成消息测试，未覆盖所有客户端版本。
+- 客户端更新可能改变消息标记和字体继承。找不到明确的最终回答节点时，该条回复不会生成心情条。v1.4.0 已做离线测试，本次未在 Codex 客户端内复测。
 
 ## 源码与二次创作
 
@@ -65,13 +88,13 @@ npm run verify
 npm run build
 ```
 
-输出为 `dist/ct-astra-mood-1.2.0.zip` 和 `dist/astra-mood-demo.html`。试玩页与插件共用调度代码和字体。`verify` 比较插件内三个文件的 SHA-256，改过代码或图案后应使用普通构建。
+输出为 `dist/ct-astra-mood-1.4.0.zip` 和 `dist/astra-mood-demo.html`。试玩页与插件共用调度代码和字体。`verify` 比较插件内三个文件的 SHA-256，改过代码或图案后应使用普通构建。
 
 | 文件 | 用途 |
 | --- | --- |
 | [src/index.js](src/index.js) | 识别最终回复、加载字体、增量更新和卸载 |
 | [src/mood.js](src/mood.js) | 表情归类、等级、展示与放大 |
-| [assets/expressions.json](assets/expressions.json) | 25 组反应、别名与 34 张图的对应关系 |
+| [assets/expressions.json](assets/expressions.json) | 41 组反应、别名与 52 张图的对应关系 |
 | [assets/stickers](assets/stickers) | 替换心情条的透明 PNG |
 | [tools/font](tools/font) | 从 13 张小图和单色轮廓重建字体 |
 | [tools/short](tools/short) | 修改片尾、台词和节奏，重新渲染短片 |

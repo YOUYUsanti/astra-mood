@@ -1,7 +1,7 @@
 {
   "name": "ct-astra-mood",
-  "version": "1.2.0",
-  "description": "白龙心情条 · 正文防御龙，三级递进、组合触发与高潮优先，悬停放大，点击固定",
+  "version": "1.4.0",
+  "description": "白龙心情条 · 画饼三连、盾牌组合和 52 张白龙表情",
   "type": "module",
   "private": true,
   "keywords": [

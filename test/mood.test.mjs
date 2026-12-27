@@ -18,8 +18,8 @@ test('the package exposes only its renderer and needs no runtime dependency', ()
 })
 
 test('each emoji alias maps to its published mood', () => {
-  for (const { keys, id } of catalog) {
-    for (const k of keys) assert.equal(moodKey('Hi ' + k), id + ':1', k)
+  for (const { keys, id, tier = 1 } of catalog) {
+    for (const k of keys) assert.equal(moodKey('Hi ' + k), id + ':' + tier, k)
   }
 })
 

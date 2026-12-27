@@ -16,20 +16,42 @@ const celebrations=new Set(['🎉','🎊','👏'])
 
 // All classes finish counting before the bar is limited to three. Only a
 // level-three reaction can displace a resident. Keep stable encounter order.
+// New shield poses are distinct jokes. Their rank is independent of the
+// number of frames, so the last reveal competes with the old tier-3 moods.
+const rank=m=>m.item.tier ?? m.n
 function chooseMoods(index){
   const bar=[]
   for(const mood of index.values()){
     if(bar.length<3){bar.push(mood);continue}
-    if(mood.n!==3)continue
+    if(rank(mood)!==3)continue
     let weakest=0
-    for(let i=1;i<bar.length;i++)if(bar[i].n<=bar[weakest].n)weakest=i
-    if(bar[weakest].n===3)break
+    for(let i=1;i<bar.length;i++)if(rank(bar[i])<=rank(bar[weakest]))weakest=i
+    if(rank(bar[weakest])===3)break
     bar.splice(weakest,1)
     bar.push(mood)
   }
   return bar
 }
 const onlyTokens=/^(?:\s|\p{Extended_Pictographic}|\uFE0F|\u200D|\[[^\]\n]{1,16}\])+$/u
+// Only a literal shield opens a combo. Never cross whitespace, tags,
+// skipped DOM content, unknown emoji, or the end of this pictograph run.
+function collectRun(seq,tokens){
+  const graphemes=Array.from(splitter.segment(seq), x=>x.segment.replaceAll('\ufe0f',''))
+  for(let i=0;i<graphemes.length;i++){
+    let key=graphemes[i]
+    if(key==='🛡'){
+      for(let len=Math.min(3,graphemes.length-i);len>=2;len--){
+        const combo=graphemes.slice(i,i+len).join('')
+        if(!byKey.has(combo))continue
+        key=combo
+        i+=len-1
+        break
+      }
+    }
+    const item=byKey.get(key)
+    if(item||apologies.has(key))tokens.push({item,key})
+  }
+}
 function reactions(text){
   const index=new Map()
   let apology=false, excitement=false, celebration=false
@@ -55,11 +77,7 @@ function reactions(text){
       } else if(/\p{Extended_Pictographic}/u.test(chunk)){
         // Skip plain prose before segmentation, keeping skin tones and ZWJ families intact.
         for (const seq of chunk.matchAll(/(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|[\u200d\ufe0e\ufe0f])+/gu)){
-          for(const {segment} of splitter.segment(seq[0])){
-            const key=segment.replaceAll('\ufe0f','')
-            const item=byKey.get(key)
-            if(item||apologies.has(key))tokens.push({item,key})
-          }
+          collectRun(seq[0],tokens)
         }
       }
     }
@@ -77,7 +95,7 @@ function reactions(text){
 }
 // This short signature is the only part cached by the host.
 export function moodKey(text){
-  return reactions(text).map(({item,n,solo})=>item.id+':'+n+(solo?'!':'')).join('|')
+  return reactions(text).map(({item,n,solo})=>item.id+':'+(item.tier??n)+(solo?'!':'')).join('|')
 }
 const sheet=`
 :host{display:block;width:100%;max-width:100%;min-width:0;margin:8px 0 7px;user-select:none;-webkit-user-select:none;line-height:1.2;box-sizing:border-box;text-align:left}
@@ -99,8 +117,9 @@ export function mountMood(host,text){
   style.textContent=sheet
   panel.setAttribute('aria-label','白龙心情')
   view.append(style,panel)
-  for (const {item,n,solo} of list){
-    const [label,src]=item.states[n-1]
+  for (const reaction of list){
+    const {item,solo}=reaction, n=rank(reaction)
+    const [label,src]=item.states[reaction.n-1]
     const size=solo && list.length===1?112:solo?88:n===3?96:n===2?78:64
     const button=make('button'),img=make('img'),tag=make('span')
     button.type='button';button.dataset.mood=item.id;button.dataset.level=String(n)

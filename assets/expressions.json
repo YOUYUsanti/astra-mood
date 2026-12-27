@@ -207,5 +207,141 @@
     "states": [
       ["抱抱小白龙","hug-1.png"]
     ]
+  },
+  {
+    "id": "shield-guard",
+    "name": "我来扛",
+    "keys": ["🛡"],
+    "tier": 1,
+    "states": [
+      ["我来扛","shield-guard.png"]
+    ]
+  },
+  {
+    "id": "shield-hide",
+    "name": "绝对防御",
+    "keys": ["🛡🛡"],
+    "tier": 2,
+    "states": [
+      ["绝对防御","shield-hide.png"]
+    ]
+  },
+  {
+    "id": "shield-peek",
+    "name": "先瞄一眼",
+    "keys": ["🛡👀"],
+    "tier": 2,
+    "states": [
+      ["先瞄一眼","shield-peek.png"]
+    ]
+  },
+  {
+    "id": "shield-pass",
+    "name": "测试全绿",
+    "keys": ["🛡✅"],
+    "tier": 2,
+    "states": [
+      ["测试全绿","shield-pass.png"]
+    ]
+  },
+  {
+    "id": "shield-green",
+    "name": "龙也绿了",
+    "keys": ["🛡✅👀"],
+    "tier": 3,
+    "states": [
+      ["龙也绿了","shield-green.png"]
+    ]
+  },
+  {
+    "id": "shield-night",
+    "name": "盾在值班",
+    "keys": ["🛡😴"],
+    "tier": 2,
+    "states": [
+      ["盾在值班","shield-night.png"]
+    ]
+  },
+  {
+    "id": "talk-gem",
+    "name": "老大，挖到宝了",
+    "keys": [],
+    "states": [
+      ["老大，挖到宝了","talk-gem.png"]
+    ]
+  },
+  {
+    "id": "talk-ear",
+    "name": "这词儿我没听准",
+    "keys": [],
+    "states": [
+      ["这词儿我没听准","talk-ear.png"]
+    ]
+  },
+  {
+    "id": "talk-aha",
+    "name": "抓到感觉了",
+    "keys": [],
+    "states": [
+      ["抓到感觉了","talk-aha.png"]
+    ]
+  },
+  {
+    "id": "talk-brief",
+    "name": "我就说两句",
+    "keys": [],
+    "states": [
+      ["我就说两句","talk-brief.png"]
+    ]
+  },
+  {
+    "id": "talk-stamp",
+    "name": "验收通过",
+    "keys": [],
+    "states": [
+      ["验收通过","talk-stamp.png"]
+    ]
+  },
+  {
+    "id": "talk-window",
+    "name": "我带着上文来了",
+    "keys": [],
+    "states": [
+      ["我带着上文来了","talk-window.png"]
+    ]
+  },
+  {
+    "id": "talk-keep",
+    "name": "原件不许动",
+    "keys": [],
+    "states": [
+      ["原件不许动","talk-keep.png"]
+    ]
+  },
+  {
+    "id": "talk-empty",
+    "name": "腾出 0 字节",
+    "keys": [],
+    "states": [
+      ["腾出 0 字节","talk-empty.png"]
+    ]
+  },
+  {
+    "id": "talk-paper",
+    "name": "三篇顶刊",
+    "keys": [],
+    "states": [
+      ["我读了三篇顶刊","talk-paper.png"]
+    ]
+  },
+  {
+    "id": "talk-pie",
+    "name": "画饼",
+    "keys": [],
+    "states": [
+      ["画大饼","talk-pie.png"],
+      ["诺奖咱俩平分","talk-nobel.png"],
+      ["咱俩先落地了","talk-pit.png"]
+    ]
   }
 ]
