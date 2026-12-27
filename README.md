@@ -3,6 +3,8 @@
 「说好的大饼落地呢？」<br>
 「咱俩先落地了。」
 
+本期短片　[我让 AI 做个小实验，她先把诺奖分了](https://www.bilibili.com/video/BV1Vm2jzMEqs/) · 32 秒，看白龙怎么从画饼到掉坑。想直接看连招，从第 21 秒开始。
+
 [下载 v1.4.0 插件](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.4.0/ct-astra-mood-1.4.0.zip) · [下载离线试玩页](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.4.0/astra-mood-demo.html) · [下载 52 张透明表情](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.4.0/astra-stickers-1.4.0.zip)
 
 上期视频　[在 B 站看《测试全绿》](https://www.bilibili.com/video/BV1GgS5ziE4K/) · [下载 41 秒功能篇](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green-demo-zh.mp4) · [看 28 秒原版](https://github.com/YOUYUsanti/astra-mood/releases/download/v1.1.0/astra-all-green.mp4)
